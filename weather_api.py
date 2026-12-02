@@ -1,11 +1,12 @@
+#responsible for fetching the data
 import requests
 
-def get_weather():
+def get_weather(latitude,longitude):
     url = "https://api.open-meteo.com/v1/forecast"
 
     params = {
-        "latitude": 17.385,
-        "longitude": 78.4867,
+        "latitude": latitude,
+        "longitude": longitude,
         "current": "temperature_2m,relative_humidity_2m,wind_speed_10m"
     }
 
