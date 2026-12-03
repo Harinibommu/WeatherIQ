@@ -1,6 +1,6 @@
 #responsible for fetching the data
 import requests
-
+#this module gives the weather of a city using the open-meteo weather api
 def get_weather(latitude,longitude):
     url = "https://api.open-meteo.com/v1/forecast"
 

@@ -1,5 +1,5 @@
 import requests
-
+#this module gives the location of a city using the openstreetmap nominatim api
 def get_location(latitude, longitude):
     url = "https://nominatim.openstreetmap.org/reverse"
 
