@@ -3,7 +3,9 @@
 import weather_api
 import location
 import geocoding
+import database
 
+database.initialize_database()
 print("City:")
 city = input()
 try:
@@ -35,6 +37,12 @@ try:
         if weather is None:
             print("We are sorry, we couldn't find the weather data.")
         else:
+            city_name = place["city"] if place is not None else city
+            database.save_weather(
+    city_name,
+    weather["temperature"],
+    weather["relative_humidity"]
+)
             print(f"Temperature: {weather['temperature']} °C")
             print(f"Relative Humidity: {weather['relative_humidity']} %")
             print(f"Wind Speed: {weather['wind_speed']} km/h")
